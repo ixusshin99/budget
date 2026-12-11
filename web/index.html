@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Saisie rapide des dépenses dans le tableur du budget">
+  <title>Budget</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="demoBar" class="demo-bar" hidden>Mode démo : rien n’est envoyé au tableur · <a href="./">Quitter</a></div>
+
+  <header class="top">
+    <button id="monthBtn" class="month" type="button" aria-expanded="false" aria-controls="detail">
+      <span id="monthName" class="month-name">Budget</span>
+      <span id="monthTotal" class="month-total"></span>
+    </button>
+    <button id="sync" class="sync" type="button"></button>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Réglages">⚙️</button>
+  </header>
+
+  <main>
+    <section id="detail" class="detail" hidden></section>
+
+    <div class="amount-row">
+      <button id="signBtn" class="sign" type="button" aria-pressed="false">Dépense</button>
+      <output id="amount" class="amount" aria-live="polite">0 €</output>
+    </div>
+
+    <div id="keypad" class="keypad">
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" data-k=",">,</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" data-k="del" aria-label="Effacer (appui long : tout effacer)">⌫</button>
+    </div>
+
+    <div class="opts">
+      <div id="users" class="users" role="radiogroup" aria-label="Qui a payé"></div>
+      <label id="dateChip" class="chip date-chip">
+        <span id="dateLabel">Aujourd’hui</span>
+        <input id="dateInput" type="date" aria-label="Date de la dépense">
+      </label>
+    </div>
+
+    <input id="desc" class="desc" type="text" placeholder="Description (facultatif)" list="descList"
+           autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="140">
+    <datalist id="descList"></datalist>
+
+    <p class="hint">Touche la catégorie pour enregistrer</p>
+    <div id="cats" class="cats"></div>
+
+    <h2 class="section-title">Dernières saisies</h2>
+    <ul id="recent" class="recent"></ul>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h2>Réglages</h2>
+      <label>Adresse du script
+        <input id="cfgApi" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"
+               autocomplete="off" spellcheck="false">
+      </label>
+      <label>Code secret
+        <input id="cfgKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <button id="cfgTest" type="button" class="btn primary">Tester et enregistrer</button>
+      <label>Ce téléphone est à
+        <select id="cfgOwner" disabled></select>
+      </label>
+      <p id="cfgMsg" class="cfg-msg" role="status"></p>
+      <button id="cfgShare" type="button" class="btn">Envoyer la config à l’autre téléphone</button>
+      <input id="cfgLink" class="cfg-link" type="text" readonly hidden aria-label="Lien de configuration">
+      <div class="settings-foot">
+        <button id="cfgDemo" type="button" class="btn link">Essayer la démo</button>
+        <button value="close" class="btn">Fermer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
